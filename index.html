@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bubble Reef – Aquarium Game</title>
+<meta name="description" content="Build your dream aquarium! Collect 50 fish species, decorate your tank your way and watch it grow even while you're away.">
+<meta property="og:title" content="Bubble Reef – Aquarium Game">
+<meta property="og:description" content="Build your dream aquarium! Collect 50 fish species and decorate your tank your way.">
+<meta property="og:image" content="https://icosdevelopers.github.io/bubblereef/cover.jpg">
+<meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6820918420">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 50% 30%, #5b3bb5 0%, #2a1660 60%, #170b38 100%);
+    color: #fff; text-align: center; padding: 24px;
+  }
+  main { max-width: 420px; width: 100%; }
+  .cover { width: 100%; max-width: 300px; border-radius: 20px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  h1 { margin: 20px 0 4px; font-size: 30px; }
+  .tag { margin: 0 0 20px; color: #ffd23f; font-weight: 700; }
+  .btns { display: flex; flex-direction: column; gap: 12px; }
+  .btn {
+    display: block; padding: 14px 18px; border-radius: 14px; text-decoration: none;
+    font-weight: 700; font-size: 17px; color: #fff; background: #000; border: 1px solid #ffffff33;
+  }
+  .btn:hover { background: #1b1b1b; }
+  .note { margin-top: 16px; font-size: 13px; color: #ffffffaa; }
+</style>
+</head>
+<body>
+<main>
+  <img class="cover" src="cover.jpg" alt="Bubble Reef – Build your dream aquarium">
+  <h1>Bubble Reef</h1>
+  <p class="tag">Aquarium Game</p>
+  <div class="btns">
+    <a class="btn" id="ios" href="https://apps.apple.com/app/id6820918420">Download on the App Store</a>
+    <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.icos.bubblereef">Get it on Google Play</a>
+  </div>
+  <p class="note" id="note">Free to play. No energy, no timers.</p>
+</main>
+<script>
+(function () {
+  var APP_STORE = "https://apps.apple.com/app/id6820918420";
+  var PLAY = "https://play.google.com/store/apps/details?id=com.icos.bubblereef";
+
+  // Pass UTM parameters from this link on to Google Play so they show up in Play Console.
+  var params = new URLSearchParams(window.location.search);
+  var utm = [];
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+    if (params.get(k)) utm.push(k + "=" + params.get(k));
+  });
+  var playUrl = utm.length ? PLAY + "&referrer=" + encodeURIComponent(utm.join("&")) : PLAY;
+  document.getElementById("android").href = playUrl;
+
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  // iPadOS reports itself as a Mac, so also check for touch support.
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (isAndroid) {
+    document.getElementById("note").textContent = "Opening Google Play…";
+    window.location.replace(playUrl);
+  } else if (isIOS) {
+    document.getElementById("note").textContent = "Opening the App Store…";
+    window.location.replace(APP_STORE);
+  }
+  // Desktop: stay on this page and show both buttons.
+})();
+</script>
+</body>
+</html>
