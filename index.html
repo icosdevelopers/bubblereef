@@ -173,8 +173,8 @@ h1 span {
     document.getElementById("android").href = window.__stores.android;
   }
 
-  // Dil: tarayıcı Türkçe ise Türkçe, değilse İngilizce
-  var tr = (navigator.language || "").toLowerCase().indexOf("tr") === 0;
+  // Dil: sayfa her zaman İngilizce
+  var tr = false;
   var T = {
     name: "Bubble Reef: Akvaryum Oyunu",
     h1a: "Hayalindeki",
